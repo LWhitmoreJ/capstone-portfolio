@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Louis Whitmore Jr. | Capstone Portfolio </title>
+<style>
+  :root {
+    --bg: #f4f4f2;
+    --panel: #d9d9d9;
+    --ink: #222;
+    --muted: #777;
+    --line: #333;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.4; }
+  a { color: inherit; text-decoration: none; }
+ 
+  /*  Navigation  */
+  header { display: flex; justify-content: center; align-items: center; gap: 1.5rem; padding: 1rem; }
+  .logo { width: 48px; height: 48px; border-radius: 50%; background: var(--panel); }
+  nav { display: flex; gap: 1rem; }
+  nav a { background: var(--panel); padding: .35rem 1.1rem; font-size: .85rem; }
+  nav a:hover, nav a:focus-visible { background: var(--ink); color: #fff; outline: none; }
+ 
+  /*  Slides (JS slideshow later)  */
+  main { max-width: 1000px; margin: 0 auto; padding: 0 1.5rem; }
+  .slide { padding: 2rem 0 3rem; border-bottom: 1px dashed var(--muted); }
+  .slide-title { text-align: center; margin-bottom: 1.5rem; }
+  .slide-title span { background: var(--panel); padding: .4rem 1.2rem; font-size: 1.25rem; display: inline-block; }
+ 
+  .slide-body { display: grid; grid-template-columns: 1fr 1.3fr; gap: 2rem; align-items: start; }
+  .slide-text h3 { background: var(--panel); display: inline-block; padding: .25rem .7rem; font-size: .95rem; margin-bottom: 1rem; }
+  .slide-text p { background: var(--panel); padding: 1rem; font-size: .85rem; margin-bottom: 1rem; }
+  .buttons { display: flex; gap: .6rem; flex-wrap: wrap; }
+  .buttons a { background: var(--panel); border-radius: 20px; padding: .3rem 1rem; font-size: .75rem; }
+  .buttons a:hover, .buttons a:focus-visible { background: var(--ink); color: #fff; outline: none; }
+ 
+  /* Overlapping media placeholders */
+  .media { position: relative; min-height: 320px; }
+  .ph { position: absolute; background: var(--panel); border: 1px solid #aaa; display: flex; align-items: center; justify-content: 
+    center; font-size: .7rem; color: var(--muted);
+        background-image: linear-gradient(to top right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px)),
+                          linear-gradient(to bottom right, transparent calc(50% - 1px), #888 50%, transparent calc(50% + 1px)); }
+  .ph.video { width: 55%; height: 190px; top: 0; left: 0; }
+  .ph.image { width: 55%; height: 190px; top: 120px; left: 40%; }
+  .arrow { position: absolute; font-size: 1.4rem; color: var(--muted); }
+  .arrow.next { top: 80px; right: 0; }
+  .arrow.prev { top: 220px; left: 10%; }
+ 
+  .indicator { text-align: center; margin-top: 1.5rem; letter-spacing: .25em; color: var(--muted); }
+  .indicator .on { color: var(--ink); }
+ 
+  /*  Resume / About */
+  .info { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding: 2rem 0 3rem; }
+  .info .ph { position: relative; height: 240px; width: 100%; }
+  .info h2 { background: var(--panel); padding: .3rem .8rem; font-size: 1rem; margin-bottom: .8rem; }
+  .info .links { display: flex; flex-direction: column; gap: .6rem; margin-bottom: 1rem; }
+  .info .links a { background: var(--panel); border-radius: 8px; padding: .5rem 1rem; font-size: .85rem; }
+  .info .links a:hover { background: var(--ink); color: #fff; }
+  .about-text { grid-column: 1 / -1; background: var(--panel); padding: 1rem; font-size: .85rem; }
+ 
+  /*  Footer  */
+  footer { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; max-width: 1000px; margin: 0 auto; }
+  .social { display: flex; gap: .6rem; }
+  .social a { width: 28px; height: 28px; border-radius: 50%; background: var(--panel); display: flex; align-items: center; justify-content: 
+    center; font-size: .65rem; font-weight: bold; }
+  .foot-links { display: flex; gap: .5rem; }
+  .foot-links a { background: var(--panel); padding: .25rem 1rem; font-size: .75rem; }
+ 
+  @media (max-width: 700px) {
+    .slide-body, .info { grid-template-columns: 1fr; }
+    .media { min-height: 300px; }
+    footer { flex-direction: column; gap: 1rem; }
+  }
+ 
+  .media img, .media video { position: absolute; width: 55%; height: 190px; object-fit: cover; border: 1px solid #aaa; background: var(--panel); }
+  .media .m1 { top: 0; left: 0; }
+  .media .m2 { top: 120px; left: 40%; }
+  .info img { width: 100%; height: 240px; object-fit: cover; border: 1px solid #aaa; }
+  .tagline { text-align: center; padding: 1rem 0 0; font-size: .9rem; color: var(--muted); }
+</style>
+</head>
+<body>
+ 
+<header>
+  <nav aria-label="Left navigation">
+    <a href="#games">Games</a>
+    <a href="#web">Web</a>
+  </nav>
+  <div class="logo" role="img" aria-label="LWJ logo"></div>
+  <nav aria-label="Right navigation">
+    <a href="#uiux">UI/UX</a>
+    <a href="#resume">Resume</a>
+  </nav>
+</header>
+ 
+<main>
+ 
+  <!--Game Design/Development Slide-->
+  <section class="slide" id="games">
+    <div class="slide-title"><span>Louis Whitmore Jr. is a..</span></div>
+    <div class="slide-body">
+      <div class="slide-text">
+        <h3>Game Designer & Developer</h3>
+        <p>My flagship 3D action RPG dungeon-crawler, currently in pre-production: monster hunters, vampires, and a world full of interesting 
+            creatures. The published 2D hack &amp; slash demo has 3 stages, 2 boss fights, and 2 playable characters. <br>Also below: VRxplorer-Submerged, 
+            a VR aquatic exploration game, and NaviGuntion, a 3D car arena battle game, both made for UMGC classes.</p>
+        <div class="buttons">
+          <a href="https://troublecub-games.itch.io/two-little-wounds">Two Little Wounds</a>
+          <a href="https://troublecub-games.itch.io/">2D Hack n Slash</a>
+          <a href="https://troublecub-games.itch.io/">VRxplorer-Submerged</a>
+          <a href="https://troublecub-games.itch.io/">NaviGuntion</a>
+        </div>
+      </div>
+      <div class="media">
+        <video class="m1" src="https://louiswhitmorejr.me/images/tlwdemo-optimized.webm" poster="https://louiswhitmorejr.me/images/demo.jpg" controls muted playsinline></video>
+        <img class="m2" src="https://louiswhitmorejr.me/images/VRxplorer-SubmergedCover_sc.jpg" alt="VRxplorer-Submerged underwater VR game">
+        <span class="arrow next">&rarr;</span>
+        <span class="arrow prev">&larr;</span>
+      </div>
+    </div>
+    <div class="indicator"><span class="on">&#9733;</span> &middot;&middot;&middot;&middot; &#9734; &middot;&middot;&middot;&middot; &#9734;</div>
+  </section>
+ 
+  <!--Web Design Slide-->
+  <section class="slide" id="web">
+    <div class="slide-title"><span>Louis Whitmore Jr. is a..</span></div>
+    <div class="slide-body">
+      <div class="slide-text">
+        <h3>Web Designer</h3>
+        <p>Multi-page website for a fictional media company, built with semantic HTML5 and CSS. <br> Also shown: a fan page for Armani White with a bio, music list, 
+            and latest news, and a CSS Preprocessing learning project using SCSS variables, mixins, and nesting with a hamburger menu for tablet and phone. 
+            All made for UMGC classes.</p>
+        <div class="buttons">
+          <a href="https://lwhitmorej.github.io/mythweaver-interactive/index.html">Mythweaver Interactive</a>
+          <a href="#">Armani White Fan Page</a>
+          <a href="https://lwhitmorej.github.io/css-preprocessing/preprocessing.html">CSS Preprocessing</a>
+        </div>
+      </div>
+      <div class="media">
+        <img class="m1" src="https://louiswhitmorejr.me/images/mythweaver.jpg" alt="Mythweaver Interactive website">
+        <img class="m2" src="https://louiswhitmorejr.me/images/386proj3-sc.png" alt="CSS Preprocessing project">
+        <span class="arrow next">&rarr;</span>
+        <span class="arrow prev">&larr;</span>
+      </div>
+    </div>
+    <div class="indicator">&#9734; &middot;&middot;&middot;&middot; <span class="on">&#9733;</span> &middot;&middot;&middot;&middot; &#9734;</div>
+  </section>
+ 
+  <!-- UI/UX Design Slide -->
+  <section class="slide" id="uiux">
+    <div class="slide-title"><span>Louis Whitmore Jr. is a..</span></div>
+    <div class="slide-body">
+      <div class="slide-text">
+        <h3>UI / UX Designer</h3>
+        <p>A mental health support app concept that greets a user in crisis, triages them through an AI counselor, and escalates to a licensed human counselor. 
+            The work includes user personas, wireframes, mockups, and a clickable Figma prototype. Also shown: game UI for Two Little Wounds and Exiled.</p>
+        <div class="buttons">
+          <a href="https://louiswhitmorejr.me/uiux.html">ineedhelp</a>
+          <a href="https://louiswhitmorejr.me/uiux.html">Game UI</a>
+          <a href="https://louiswhitmorejr.me/uiux.html">Wireframes</a>
+          <a href="https://louiswhitmorejr.me/uiux.html">User Personas</a>
+        </div>
+      </div>
+      <div class="media">
+        <img class="m1" src="https://louiswhitmorejr.me/images/ineedhelp-wireframe_sc.jpg" alt="ineedhelp wireframe">
+        <img class="m2" src="https://louiswhitmorejr.me/images/tlw-ui-boss_sc.jpg" alt="Two Little Wounds boss HUD">
+        <span class="arrow next">&rarr;</span>
+        <span class="arrow prev">&larr;</span>
+      </div>
+    </div>
+    <div class="indicator">&#9734; &middot;&middot;&middot;&middot; &#9734; &middot;&middot;&middot;&middot; <span class="on">&#9733;</span></div>
+  </section>
+ 
+  <!-- RESUME / ABOUT -->
+  <section class="info" id="resume">
+    <img src="https://louiswhitmorejr.me/images/AbstractGameBG.png" alt="Abstract game art">
+    <div>
+      <h2>Resume</h2>
+      <div class="links">
+        <a href="#">Download Word (.docx)</a>
+        <a href="#">Download PDF</a>
+      </div>
+      <h2>Connect</h2>
+      <div class="links"><a href="https://www.linkedin.com/">LinkedIn profile</a></div>
+    </div>
+    <div class="about-text" id="about">
+      <strong>About me:</strong> I am a game designer, Unity developer, and web designer based in Florida with a passion for building immersive and interactive 
+      experiences. I am a UMGC Web &amp; Digital Design graduate (December 2026) and founder of an indie studio.
+    </div>
+  </section>
+ 
+</main>
+ 
+<footer>
+  <div class="social">
+    <a href="#" aria-label="Email">@</a>
+    <a href="#" aria-label="LinkedIn">in</a>
+    <a href="#" aria-label="Facebook">f</a>
+    <a href="#" aria-label="YouTube">&#9654;</a>
+  </div>
+  <div class="foot-links">
+    <a href="#games">Games</a>
+    <a href="#web">Web</a>
+    <a href="#uiux">UI/UX</a>
+    <a href="#resume">Resume</a>
+  </div>
+</footer>
+ 
+</body>
+</html>
+ 
